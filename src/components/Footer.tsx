@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { Compass } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="border-t border-moss-border bg-[#070B0A] py-14 px-5 sm:px-8 lg:px-14">
       <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-10">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center">
-              <Compass className="w-4 h-4 text-gold" />
-            </span>
-            <span className="text-sm font-semibold tracking-[0.18em] text-ivory">
-              BETHEL LANKA
-            </span>
-          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center rounded-full bg-white px-4 py-2 shadow-sm hover:opacity-95 transition-opacity"
+          >
+            <img
+              src="/images/logo.jpg"
+              alt="Bethel Lanka Tours"
+              className="h-7 w-auto object-contain"
+            />
+          </Link>
           <p className="text-xs text-fog mt-4 leading-relaxed max-w-xs">
             Bethel Lanka Tours Pvt Ltd &amp; sister fleet{" "}
             <a

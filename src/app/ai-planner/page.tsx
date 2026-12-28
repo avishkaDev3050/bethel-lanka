@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import AiConcierge from "@/components/AiConcierge";
+import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "AI Travel Concierge & Trip Planner | Bethel Lanka Tours",
@@ -13,6 +15,7 @@ export default function AiPlannerPage() {
     <main className="min-h-screen bg-obsidian text-ivory pt-20">
       <Navbar />
       <AiConcierge />
+      <Footer />
     </main>
   );
 }

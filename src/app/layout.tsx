@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
+import Preloader from "@/components/Preloader";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -26,12 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${inter.variable} scroll-smooth`}
-    >
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="font-sans antialiased bg-obsidian text-ivory selection:bg-gold selection:text-obsidian">
-        {children}
+        <Preloader />
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
