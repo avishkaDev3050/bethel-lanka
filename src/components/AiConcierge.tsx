@@ -95,11 +95,35 @@ const KB: Record<
 function getReply(query: string, lang: Lang) {
   const q = query.toLowerCase();
   const kb = KB[lang];
-  if (q.includes("ticket") || q.includes("entrance") || q.includes("fee") || q.includes("eintritt") || q.includes("billet")) return kb.tickets;
-  if (q.includes("train") || q.includes("ella") || q.includes("zug")) return kb.train;
-  if (q.includes("hotel") || q.includes("stay") || q.includes("hôtel")) return kb.hotels;
-  if (q.includes("taxi") || q.includes("airport") || q.includes("pickup") || q.includes("transfer") || q.includes("flughafen") || q.includes("aéroport")) return kb.transfer;
-  if (q.includes("language") || q.includes("german") || q.includes("french") || q.includes("sprache") || q.includes("langue")) return kb.lang;
+  if (
+    q.includes("ticket") ||
+    q.includes("entrance") ||
+    q.includes("fee") ||
+    q.includes("eintritt") ||
+    q.includes("billet")
+  )
+    return kb.tickets;
+  if (q.includes("train") || q.includes("ella") || q.includes("zug"))
+    return kb.train;
+  if (q.includes("hotel") || q.includes("stay") || q.includes("hôtel"))
+    return kb.hotels;
+  if (
+    q.includes("taxi") ||
+    q.includes("airport") ||
+    q.includes("pickup") ||
+    q.includes("transfer") ||
+    q.includes("flughafen") ||
+    q.includes("aéroport")
+  )
+    return kb.transfer;
+  if (
+    q.includes("language") ||
+    q.includes("german") ||
+    q.includes("french") ||
+    q.includes("sprache") ||
+    q.includes("langue")
+  )
+    return kb.lang;
   return kb.fallback;
 }
 
@@ -131,88 +155,110 @@ export default function AiConcierge() {
   return (
     <section
       id="ai-concierge"
-      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-sand border-y border-moss-border/70"
+      className="py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-[#10332C] text-white border-t border-white/10"
     >
-      <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Editorial Column */}
         <div className="lg:col-span-5">
-          <p className="text-xs uppercase tracking-[0.22em] text-emerald-mist font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#D4AF6A] font-semibold mb-3">
             Instant Travel Help
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory leading-tight">
-            Ask in Your Language
+          <span className="mb-4 block h-px w-12 bg-[#D4AF6A]" />
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-[1.08]">
+            Ask in <span className="italic text-[#D4AF6A]">Your Language</span>
           </h2>
-          <p className="text-sm sm:text-base text-fog mt-4 leading-relaxed">
+          <p className="text-sm sm:text-base text-white/75 mt-4 leading-relaxed">
             Get instant answers on tour inclusions, scenic train upgrades, and
             partner stays before handing off smoothly to{" "}
-            <strong className="text-ivory font-medium">Rasika</strong> on
+            <strong className="text-white font-medium">Rasika</strong> on
             WhatsApp or booking a transfer with{" "}
             <a
               href="https://www.taxiforyou.lk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-mist hover:underline font-medium"
+              className="text-[#2DD4A0] hover:underline font-medium"
             >
               TAXI 4 YOU
             </a>
             .
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {(["en", "de", "fr"] as Lang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => switchLang(code)}
-                className={`rounded-full px-4 py-1.5 text-xs transition-all ${
-                  lang === code
-                    ? "bg-emerald-mist text-obsidian font-semibold"
-                    : "bg-moss border border-moss-border text-fog hover:text-ivory"
-                }`}
-              >
-                {code === "en" ? "English" : code === "de" ? "Deutsch" : "Français"}
-              </button>
-            ))}
+          {/* Minimal Underline Language Switcher */}
+          <div className="mt-7 flex flex-wrap items-center gap-6 border-b border-white/15 pb-3">
+            {(["en", "de", "fr"] as Lang[]).map((code) => {
+              const active = lang === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => switchLang(code)}
+                  className={`relative pb-2 text-xs uppercase tracking-[0.14em] transition-colors ${
+                    active
+                      ? "font-semibold text-[#D4AF6A]"
+                      : "font-medium text-white/60 hover:text-white"
+                  }`}
+                >
+                  {code === "en"
+                    ? "English"
+                    : code === "de"
+                      ? "Deutsch"
+                      : "Français"}
+                  <span
+                    className={`absolute -bottom-[13px] left-0 right-0 h-[2px] bg-[#D4AF6A] transition-transform duration-300 origin-left ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
 
           <a
             href="https://wa.me/94717156616"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-gold hover:underline"
+            className="mt-7 inline-flex items-center gap-2 border border-[#D4AF6A]/65 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#D4AF6A] hover:bg-[#D4AF6A] hover:text-[#10332C] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Talk to Rasika on WhatsApp &rarr;</span>
+            <span>Talk to Rasika on WhatsApp</span>
           </a>
         </div>
 
-        <div className="lg:col-span-7 glass-card rounded-3xl overflow-hidden border-moss-border">
-          <div className="px-5 py-3.5 bg-obsidian/70 border-b border-moss-border flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full bg-emerald-mist/15 border border-emerald-mist/40 flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-emerald-mist" />
+        {/* Right Sharp Architectural Chat Panel */}
+        <div className="lg:col-span-7 overflow-hidden rounded-sm border border-[#D4AF6A]/35 bg-[#0A221D] shadow-2xl">
+          {/* Header */}
+          <div className="px-6 py-4 border-b border-white/10 bg-black/20 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D4AF6A]/45 bg-[#D4AF6A]/10 text-[#D4AF6A]">
+                <Sparkles className="w-4 h-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-ivory leading-none">
+                <p className="text-sm font-medium text-white leading-none">
                   Bethel Lanka Concierge
                 </p>
-                <p className="text-[11px] text-emerald-mist mt-1">
+                <p className="text-[11px] text-[#2DD4A0] mt-1 inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2DD4A0] animate-pulse" />
                   Online &middot; Verified tour info
                 </p>
               </div>
             </div>
+            <span className="text-[10px] uppercase tracking-[0.18em] text-white/45">
+              {lang.toUpperCase()}
+            </span>
           </div>
 
-          <div className="h-72 overflow-y-auto p-5 space-y-3">
+          {/* Messages */}
+          <div className="h-72 overflow-y-auto p-6 space-y-3.5">
             {messages.map((msg, i) => (
               <div
                 key={`${msg.role}-${i}`}
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-sm px-4 py-3 text-xs sm:text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-gold text-obsidian font-medium"
-                      : "bg-moss border border-moss-border text-ivory/90"
+                      ? "bg-[#D4AF6A] text-[#10332C] font-medium"
+                      : "border border-white/15 bg-white/[0.06] text-white/90"
                   }`}
                 >
                   {msg.text}
@@ -221,37 +267,39 @@ export default function AiConcierge() {
             ))}
           </div>
 
-          <div className="px-5 pb-3 flex flex-wrap gap-2">
+          {/* Quick Prompt Chips */}
+          <div className="px-6 pb-4 flex flex-wrap gap-2">
             {kb.chips.map((chip) => (
               <button
                 key={chip.label}
                 type="button"
                 onClick={() => ask(chip.query)}
-                className="rounded-full bg-obsidian hover:bg-moss border border-moss-border text-[11px] text-fog hover:text-ivory px-3 py-1.5 transition-all"
+                className="border border-white/20 bg-white/[0.04] hover:border-[#D4AF6A] hover:text-[#D4AF6A] text-[11px] text-white/80 px-3 py-1.5 transition-colors"
               >
                 {chip.label}
               </button>
             ))}
           </div>
 
+          {/* Input Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               ask(input);
             }}
-            className="p-4 border-t border-moss-border bg-obsidian/50 flex items-center gap-2.5"
+            className="p-4 border-t border-white/10 bg-black/20 flex items-center gap-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={kb.placeholder}
-              className="flex-1 bg-moss border border-moss-border focus:border-emerald-mist focus:outline-none rounded-full px-4 py-2.5 text-sm text-ivory placeholder:text-fog/70"
+              className="flex-1 bg-[#10332C] border border-white/20 focus:border-[#D4AF6A] focus:outline-none rounded-sm px-4 py-2.5 text-sm text-white placeholder:text-white/45"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-mist hover:opacity-90 text-obsidian font-semibold text-xs px-5 py-2.5 transition-all shrink-0"
+              className="inline-flex items-center gap-2 bg-[#D4AF6A] hover:bg-[#E5C88B] text-[#10332C] font-bold uppercase tracking-[0.12em] text-[11px] px-5 py-3 transition-colors shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send</span>

@@ -3,105 +3,112 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const SLIDE_DURATION = 6.5; // seconds
+const SLIDE_DURATION = 6.5;
 
 const HERO_SLIDES = [
   {
     img: "/images/sigiriya.jpg",
-    eyebrow: "Private Tours · Cultural Triangle",
-    titleTop: "Discover Sri Lanka",
-    titleBottom: "Beyond Time",
-    caption: "Sigiriya Lion Rock",
+    title: "Where Dreams Take Flight",
+    subtitle: "Your Home, Your Journey, Your Hospitality Haven",
+    location: "Sigiriya, Sri Lanka",
+    description:
+      "An ancient rock fortress rising above misty emerald forests, royal gardens, and sweeping Cultural Triangle views.",
   },
   {
     img: "/images/ella.jpg",
-    eyebrow: "Hill Country · Scenic Rail",
-    titleTop: "Misty Peaks &",
-    titleBottom: "Emerald Trails",
-    caption: "Nine Arches · Ella",
+    title: "Misty Peaks & Tea Trails",
+    subtitle: "Scenic Rail Journeys Through the Highlands",
+    location: "Ella, Sri Lanka",
+    description:
+      "Lush emerald tea plantations, rolling mountain valleys, and the iconic Nine Arches Bridge in the cool central hills.",
   },
   {
     img: "/images/udawalawe.jpg",
-    eyebrow: "Wildlife Safaris · Golden Hour",
-    titleTop: "Untamed Beauty",
-    titleBottom: "Up Close",
-    caption: "Udawalawe Safari",
+    title: "Untamed Island Beauty",
+    subtitle: "Private Wildlife Safaris at Golden Hour",
+    location: "Udawalawe, Sri Lanka",
+    description:
+      "Close, respectful encounters with wild Sri Lankan elephants along sunlit lakeshores and open savannah plains.",
   },
   {
     img: "/images/galle.jpg",
-    eyebrow: "Southern Coast · Heritage",
-    titleTop: "Sunlit Fortresses",
-    titleBottom: "& Calm Bays",
-    caption: "Galle Fort",
+    title: "Sunlit Shores & Heritage",
+    subtitle: "Coastal Serenity Along the Southern Rim",
+    location: "Galle, Sri Lanka",
+    description:
+      "Historic ramparts, lantern-lit colonial streets, and calm turquoise waters stretching along the Indian Ocean.",
   },
 ];
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const progressRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const copyRef = useRef<HTMLDivElement>(null);
-  const progressTween = useRef<gsap.core.Tween | null>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  const scrollBarRef = useRef<HTMLSpanElement>(null);
+  const timerTween = useRef<gsap.core.Tween | null>(null);
 
-  const animateSlideChange = useCallback((nextIndex: number) => {
-    const prevImages = imgRefs.current;
+  const goToSlide = useCallback((nextIndex: number) => {
+    const normalized = (nextIndex + HERO_SLIDES.length) % HERO_SLIDES.length;
+    setActiveIndex(normalized);
+  }, []);
 
-    // Crossfade + cinematic zoom settle on background images
-    prevImages.forEach((img, i) => {
+  useEffect(() => {
+    // Smooth crossfade + subtle zoom-settle
+    imgRefs.current.forEach((img, i) => {
       if (!img) return;
-      if (i === nextIndex) {
-        gsap.set(img, { zIndex: 2, scale: 1.12 });
+      if (i === activeIndex) {
+        gsap.set(img, { zIndex: 2, scale: 1.09 });
         gsap.to(img, {
           opacity: 1,
-          scale: 1.02,
-          duration: 1.4,
+          scale: 1.01,
+          duration: 1.35,
           ease: "power3.out",
         });
       } else {
         gsap.set(img, { zIndex: 1 });
         gsap.to(img, {
           opacity: 0,
-          duration: 1.1,
+          duration: 1.05,
           ease: "power2.inOut",
         });
       }
     });
 
-    // Subtle clip-mask lift on centered headline copy
+    // Clean fade/lift on centered headline & bottom-left caption
+    const targets: Element[] = [];
     if (copyRef.current) {
-      const items = copyRef.current.querySelectorAll(".slide-copy");
+      targets.push(...Array.from(copyRef.current.querySelectorAll(".hero-fade")));
+    }
+    if (captionRef.current) {
+      targets.push(captionRef.current);
+    }
+
+    if (targets.length) {
       gsap.fromTo(
-        items,
-        { y: 28, opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+        targets,
+        { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.9,
+          duration: 0.85,
           stagger: 0.08,
           ease: "power3.out",
-          clearProps: "clipPath",
+          clearProps: "opacity,transform",
         }
       );
     }
 
-    // Animate bottom progress bar for active slide
-    progressTween.current?.kill();
-    progressRefs.current.forEach((bar, i) => {
-      if (!bar) return;
-      gsap.set(bar, { scaleX: i < nextIndex ? 1 : 0, transformOrigin: "left center" });
-    });
-
-    const activeBar = progressRefs.current[nextIndex];
-    if (activeBar) {
-      progressTween.current = gsap.fromTo(
-        activeBar,
-        { scaleX: 0 },
+    // Auto-advance & vertical progress indicator
+    timerTween.current?.kill();
+    if (scrollBarRef.current) {
+      timerTween.current = gsap.fromTo(
+        scrollBarRef.current,
+        { scaleY: 0, transformOrigin: "top center" },
         {
-          scaleX: 1,
+          scaleY: 1,
           duration: SLIDE_DURATION,
           ease: "none",
           onComplete: () => {
@@ -110,38 +117,21 @@ export default function Hero() {
         }
       );
     }
-  }, []);
-
-  // Initial mount entrance
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".hero-chrome", { y: 18, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.85, stagger: 0.1,
-        ease: "power3.out", delay: 0.2, clearProps: "opacity,transform",
-      });
-    }, heroRef);
 
     return () => {
-      ctx.revert();
-      progressTween.current?.kill();
+      timerTween.current?.kill();
     };
-  }, []);
-
-  // Run GSAP transition whenever activeIndex changes
-  useEffect(() => {
-    animateSlideChange(activeIndex);
-  }, [activeIndex, animateSlideChange]);
+  }, [activeIndex]);
 
   const current = HERO_SLIDES[activeIndex];
 
   return (
     <section
       id="hero"
-      ref={heroRef}
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-28 pb-10 px-5 sm:px-8 lg:px-14"
+      className="relative h-screen min-h-[620px] w-full overflow-hidden bg-[#10332C]"
     >
-      {/* Layered Background Images for Smooth GSAP Crossfade */}
-      <div className="absolute inset-0 z-0 bg-obsidian">
+      {/* Full-Bleed Layered Background Images */}
+      <div className="absolute inset-0 z-0">
         {HERO_SLIDES.map((slide, idx) => (
           <img
             key={slide.img}
@@ -149,122 +139,93 @@ export default function Hero() {
               imgRefs.current[idx] = el;
             }}
             src={slide.img}
-            alt={slide.caption}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-0 will-change-transform"
+            alt={slide.location}
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-0 will-change-transform"
           />
         ))}
 
-        {/* Radial + vertical vignette so centered typography always pops */}
+        {/* Soft natural scrims — keeps photography bright & text legible */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(19,29,25,0.12) 0%, rgba(19,29,25,0.28) 78%, rgba(19,29,25,0.44) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 z-10 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(16,51,44,0.38) 0%, rgba(16,51,44,0.04) 38%, rgba(16,51,44,0.72) 94%, #10332C 100%)",
+              "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.16) 45%, rgba(0,0,0,0.58) 100%)",
           }}
         />
       </div>
 
-      {/* Top spacer for vertical centering */}
-      <div className="relative z-20 h-6" />
+      {/* Centered Minimal Headline */}
+      <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-6 text-center">
+        <div ref={copyRef} className="max-w-4xl">
+          <h1 className="hero-fade font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal leading-[1.06] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.3)]">
+            {current.title}
+          </h1>
+          <p className="hero-fade mt-3 text-sm sm:text-lg md:text-xl font-light tracking-[0.02em] text-white/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)]">
+            {current.subtitle}
+          </p>
+          <div className="hero-fade mx-auto mt-5 h-px w-28 bg-white/80" />
+        </div>
+      </div>
 
-      {/* Centered Editorial Headline Block */}
-      <div
-        ref={copyRef}
-        className="relative z-20 mx-auto w-full max-w-5xl text-center flex flex-col items-center"
+      {/* Right-Edge Vertical SCROLL Rail */}
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        className="hidden md:flex absolute right-7 lg:right-10 top-28 z-20 flex-col items-center gap-4 text-white/90 hover:text-white transition-colors"
       >
-        <div className="slide-copy inline-flex items-center gap-2.5 rounded-sm bg-forest/55 backdrop-blur-md border border-white/25 px-4 py-1.5 mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-mist animate-pulse" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white">
-            {current.eyebrow}
-          </span>
-        </div>
+        <span className="text-[10px] font-medium tracking-[0.28em] [writing-mode:vertical-rl]">
+          SCROLL
+        </span>
+        <span className="relative h-20 w-[1.5px] bg-white/30 overflow-hidden">
+          <span
+            ref={scrollBarRef}
+            className="block h-full w-full bg-white origin-top"
+          />
+        </span>
+      </a>
 
-        <h1 className="slide-copy font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-medium leading-[0.92] tracking-tight text-white">
-          <span className="block">{current.titleTop}</span>
-          <span className="block italic font-medium text-gold-light mt-1">
-            {current.titleBottom}
-          </span>
-        </h1>
+      {/* Right-Edge Stacked Prev / Next Arrows */}
+      <div className="hidden sm:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 flex-col gap-3">
+        <button
+          type="button"
+          onClick={() => goToSlide(activeIndex - 1)}
+          aria-label="Previous slide"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 border border-white/30 text-white hover:bg-black/60 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => goToSlide(activeIndex + 1)}
+          aria-label="Next slide"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 border border-white/30 text-white hover:bg-black/60 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
 
-        <div className="hero-chrome flex items-center gap-3 my-6">
-          <span className="w-10 h-px bg-gold/40" />
-          <span className="text-[10px] uppercase tracking-[0.28em] text-white/75">
-            Bethel Lanka &times; TAXI 4 YOU
-          </span>
-          <span className="w-10 h-px bg-gold/40" />
-        </div>
+      {/* Bottom Bar: Left Caption + Right Ghost CTA */}
+      <div className="absolute bottom-8 sm:bottom-11 left-0 right-0 z-20 px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div ref={captionRef} className="max-w-md text-left">
+            <p className="text-xs sm:text-sm font-semibold tracking-[0.04em] text-white">
+              {current.location}
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+              {current.description}
+            </p>
+          </div>
 
-        <p className="hero-chrome text-sm sm:text-base lg:text-lg text-white/85 font-light max-w-xl leading-relaxed">
-          Private journeys, scenic hill-country rail, wildlife safaris, and
-          chauffeur transfers crafted personally from Kandy.
-        </p>
-
-        <div className="hero-chrome mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 rounded-sm bg-gold hover:bg-[#9F7630] text-obsidian font-semibold text-sm px-7 py-3.5 transition-all gold-glow"
+            className="inline-flex items-center gap-2 self-start sm:self-end border border-white/55 bg-black/15 backdrop-blur-xs px-5 py-2.5 text-xs font-medium tracking-[0.06em] text-white hover:bg-white hover:text-[#10332C] transition-all"
           >
             <span>Explore Tours</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/ai-planner"
-            className="inline-flex items-center gap-2 rounded-sm bg-white/10 backdrop-blur-md hover:bg-white/20 border border-white/35 text-white font-medium text-sm px-7 py-3.5 transition-all"
-          >
-            <Sparkles className="w-4 h-4 text-emerald-mist" />
-            <span>Ask AI Concierge</span>
+            <span aria-hidden="true" className="text-[10px]">
+              &#9656;
+            </span>
           </Link>
         </div>
-      </div>
-
-      {/* Bottom Centered Slide Progress Selector */}
-      <div className="hero-chrome relative z-20 mx-auto w-full max-w-4xl flex flex-col items-center gap-5 pt-10">
-        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={slide.caption}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className="group text-left focus:outline-none"
-              >
-                <div className="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase mb-2">
-                  <span className={isActive ? "text-gold-light font-semibold" : "text-white/55 group-hover:text-white/80"}>
-                    0{idx + 1}
-                  </span>
-                  <span className={`truncate ml-2 ${isActive ? "text-white" : "text-white/60 group-hover:text-white/90"}`}>
-                    {slide.caption}
-                  </span>
-                </div>
-                <div className="relative h-[2px] w-full bg-white/15 rounded-full overflow-hidden">
-                  <span
-                    ref={(el) => {
-                      progressRefs.current[idx] = el;
-                    }}
-                    className="block h-full w-full bg-gold origin-left"
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <a
-          href="#tours"
-          aria-label="Scroll to tours"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-white/70 hover:text-white transition-colors"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-        </a>
       </div>
     </section>
   );

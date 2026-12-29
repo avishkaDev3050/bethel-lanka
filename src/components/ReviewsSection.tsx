@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Quote, Star } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type ReviewLang = "all" | "en" | "de" | "fr";
 
@@ -45,76 +49,121 @@ const REVIEWS = [
 
 export default function ReviewsSection() {
   const [filter, setFilter] = useState<ReviewLang>("all");
+  const sectionRef = useRef<HTMLElement>(null);
 
   const visible =
     filter === "all" ? REVIEWS : REVIEWS.filter((r) => r.lang === filter);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".review-card",
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, [filter]);
+
   return (
-    <section id="reviews" className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-moss">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <section
+      id="reviews"
+      ref={sectionRef}
+      className="py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-[#10332C] text-white border-t border-white/10"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Editorial Header & Minimal Underline Language Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-6 border-b border-white/15">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#D4AF6A] font-semibold mb-3">
               Guest Stories
             </p>
-            <span className="mb-4 block h-px w-12 bg-gold" />
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.06]">
               Verified Tripadvisor Reviews
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {(["all", "en", "de", "fr"] as ReviewLang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setFilter(code)}
-                className={`rounded-full px-3.5 py-1.5 text-xs transition-all ${
-                  filter === code
-                    ? "bg-gold text-obsidian font-semibold"
-                    : "bg-moss border border-moss-border text-fog hover:text-ivory"
-                }`}
-              >
-                {code === "all"
-                  ? "All"
-                  : code === "en"
-                    ? "English"
-                    : code === "de"
-                      ? "Deutsch"
-                      : "Français"}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-6">
+            {(["all", "en", "de", "fr"] as ReviewLang[]).map((code) => {
+              const active = filter === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setFilter(code)}
+                  className={`relative pb-2 text-xs uppercase tracking-[0.14em] transition-colors ${
+                    active
+                      ? "font-semibold text-white"
+                      : "font-medium text-white/60 hover:text-white"
+                  }`}
+                >
+                  {code === "all"
+                    ? "All"
+                    : code === "en"
+                      ? "English"
+                      : code === "de"
+                        ? "Deutsch"
+                        : "Français"}
+                  <span
+                    className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#D4AF6A] transition-transform duration-300 origin-left ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Equal-Height Sharp Editorial Review Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
           {visible.map((review) => (
             <article
               key={review.author}
-              className="glass-card rounded-md p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="review-card group relative flex h-full flex-col justify-between overflow-hidden rounded-sm border border-white/15 bg-[#0A221D] p-7 sm:p-8 transition-all duration-400 hover:-translate-y-1 hover:border-[#D4AF6A]/60 hover:shadow-2xl"
             >
+              {/* Animated Gold Top Accent Line */}
+              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#D4AF6A] scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100" />
+
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1 text-gold">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-1 text-[#D4AF6A]">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-gold" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF6A]" />
                     ))}
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-fog">
-                    {review.lang.toUpperCase()}
-                  </span>
+                  <Quote className="w-5 h-5 text-white/15 group-hover:text-[#D4AF6A]/50 transition-colors" />
                 </div>
-                <p className="text-sm text-ivory/90 leading-relaxed">
+
+                <p className="text-sm text-white/85 leading-7">
                   &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-moss-border">
-                <p className="text-sm font-semibold text-ivory">
-                  {review.author}
-                </p>
-                <p className="text-[11px] text-fog">
-                  {review.country} &middot; Verified on Tripadvisor
-                </p>
+
+              <div className="mt-7 pt-5 border-t border-white/10 flex items-end justify-between">
+                <div>
+                  <p className="font-serif text-xl font-medium text-white group-hover:text-[#D4AF6A] transition-colors">
+                    {review.author}
+                  </p>
+                  <p className="text-[11px] text-white/55 mt-0.5">
+                    {review.country} &middot; Verified on Tripadvisor
+                  </p>
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2DD4A0]">
+                  {review.lang}
+                </span>
               </div>
             </article>
           ))}

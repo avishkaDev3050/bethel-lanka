@@ -18,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SERVICES = [
   {
     icon: PlaneLanding,
+    tag: "TAXI 4 YOU",
     title: "Airport Transfers & Private Taxi",
     desc: "Private airport pickups, chauffeur hire, and comfortable travel across the island with our sister fleet.",
     href: "https://www.taxiforyou.lk/",
@@ -26,6 +27,7 @@ const SERVICES = [
   },
   {
     icon: Landmark,
+    tag: "HERITAGE",
     title: "Cultural & Heritage Tours",
     desc: "Explore UNESCO sites including Sigiriya, Dambulla, Anuradhapura, Polonnaruwa, and Kandy's Temple of the Tooth.",
     href: "/tours",
@@ -34,6 +36,7 @@ const SERVICES = [
   },
   {
     icon: Mountain,
+    tag: "HIGHLANDS",
     title: "Hill Country & Scenic Rail",
     desc: "Mist-covered tea plantations in Nuwara Eliya, Ramboda Falls, and the iconic Kandy–Ella train journey.",
     href: "/tours",
@@ -42,6 +45,7 @@ const SERVICES = [
   },
   {
     icon: Binoculars,
+    tag: "WILDLIFE",
     title: "Wildlife Safaris",
     desc: "Private jeep safaris across Udawalawe, Yala, Wilpattu, and Gal Oya boat safaris with experienced trackers.",
     href: "/tours",
@@ -50,6 +54,7 @@ const SERVICES = [
   },
   {
     icon: Waves,
+    tag: "COASTLINE",
     title: "Beach Escapes",
     desc: "Unwind along Weligama, Mirissa, Bentota, Kalutara, or historic Galle Fort at the end of your island loop.",
     href: "/tours",
@@ -58,97 +63,167 @@ const SERVICES = [
   },
 ];
 
+// Duplicate array once for a seamless infinite right-to-left loop
+const LOOP_SERVICES = [...SERVICES, ...SERVICES];
+
 export default function ServicesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const marqueeTween = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Smooth header reveal
       gsap.fromTo(
-        ".service-card",
-        { y: 24, opacity: 0 },
+        ".services-head",
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.55,
-          stagger: 0.06,
+          duration: 0.7,
+          stagger: 0.08,
           ease: "power2.out",
           clearProps: "opacity,transform",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 85%",
+            start: "top 82%",
             once: true,
           },
         }
       );
+
+      // Infinite seamless right-to-left marquee
+      if (trackRef.current) {
+        marqueeTween.current = gsap.to(trackRef.current, {
+          xPercent: -50,
+          duration: 28,
+          ease: "none",
+          repeat: -1,
+        });
+      }
     }, sectionRef);
-    return () => ctx.revert();
+
+    return () => {
+      marqueeTween.current?.kill();
+      ctx.revert();
+    };
   }, []);
+
+  const pauseMarquee = () => marqueeTween.current?.pause();
+  const resumeMarquee = () => marqueeTween.current?.play();
 
   return (
     <section
       id="services"
       ref={sectionRef}
-      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-moss"
+      className="relative overflow-hidden py-24 sm:py-28 bg-[#10332C]"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl mb-12">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
+      {/* Background Image + Rich Editorial Scrim */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/ella.jpg"
+          alt="Misty Sri Lanka highlands background"
+          className="h-full w-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(16,51,44,0.88) 0%, rgba(16,51,44,0.72) 50%, rgba(16,51,44,0.92) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Section Header */}
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-14 mb-12">
+        <div className="max-w-2xl">
+          <p className="services-head text-[11px] uppercase tracking-[0.28em] text-[#D4AF6A] font-semibold mb-3">
             Travel, thoughtfully arranged
           </p>
-          <span className="mb-4 block h-px w-12 bg-gold" />
-          <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
+          <span className="services-head mb-4 block h-px w-12 bg-[#D4AF6A]" />
+          <h2 className="services-head font-serif text-4xl sm:text-5xl font-medium text-white">
             The island, your way
           </h2>
-          <p className="text-sm sm:text-base text-fog mt-3 leading-relaxed">
-            From your first airport greeting to your final coastal sunset, bring every part of your Sri Lankan journey together with one Kandy-based team.
+          <p className="services-head text-sm sm:text-base text-white/80 mt-3 leading-relaxed">
+            From your first airport greeting to your final coastal sunset, bring
+            every part of your Sri Lankan journey together with one Kandy-based
+            team.
           </p>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SERVICES.map((service) => {
+      {/* Auto-Scrolling Right-to-Left TikTok-Ratio Card Track */}
+      <div
+        className="relative z-10 w-full overflow-hidden"
+        onMouseEnter={pauseMarquee}
+        onMouseLeave={resumeMarquee}
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max gap-5 sm:gap-6 px-5 sm:px-8 will-change-transform"
+        >
+          {LOOP_SERVICES.map((service, idx) => {
             const Icon = service.icon;
             const isEmerald = service.accent === "emerald";
-            const inner = (
-              <div className="service-card glass-card rounded-md p-6 h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-lg group">
-                <div className="flex items-center justify-between mb-5">
+
+            const card = (
+              <article className="group relative flex w-[235px] sm:w-[265px] aspect-[9/15] shrink-0 flex-col justify-between rounded-md border border-white/25 bg-[#10332C]/65 p-6 backdrop-blur-md transition-all duration-500 ease-out hover:bg-white hover:border-white hover:-translate-y-2 hover:shadow-2xl">
+                {/* Top Icon + Arrow */}
+                <div className="flex items-start justify-between">
                   <span
-                    className={`w-11 h-11 rounded-sm flex items-center justify-center border ${
+                    className={`flex h-12 w-12 items-center justify-center rounded-sm border transition-colors duration-300 ${
                       isEmerald
-                        ? "bg-emerald-mist/10 border-emerald-mist/30 text-emerald-mist"
-                        : "bg-gold/10 border-gold/30 text-gold"
+                        ? "border-[#2DD4A0]/45 bg-[#2DD4A0]/15 text-[#2DD4A0] group-hover:border-[#0E7C86]/30 group-hover:bg-[#0E7C86]/10 group-hover:text-[#0E7C86]"
+                        : "border-[#D4AF6A]/45 bg-[#D4AF6A]/15 text-[#D4AF6A] group-hover:border-[#B88B3F]/35 group-hover:bg-[#B88B3F]/10 group-hover:text-[#B88B3F]"
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-fog group-hover:text-ivory transition-colors" />
+                  <ArrowUpRight className="h-4 w-4 text-white/70 transition-all duration-300 group-hover:text-[#10332C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-ivory">
-                  {service.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-fog mt-2.5 leading-relaxed flex-1">
-                  {service.desc}
-                </p>
-                {isEmerald && (
-                  <p className="text-[11px] font-medium text-emerald-mist mt-4">
-                    Powered by TAXI 4 YOU &rarr;
+
+                {/* Bottom Vertical Editorial Copy */}
+                <div className="mt-auto">
+                  <p
+                    className={`text-[10px] font-semibold uppercase tracking-[0.22em] mb-2 transition-colors duration-300 ${
+                      isEmerald
+                        ? "text-[#2DD4A0] group-hover:text-[#0E7C86]"
+                        : "text-[#D4AF6A] group-hover:text-[#B88B3F]"
+                    }`}
+                  >
+                    {service.tag}
                   </p>
-                )}
-              </div>
+                  <h3 className="font-serif text-2xl sm:text-[1.7rem] font-medium leading-tight text-white transition-colors duration-300 group-hover:text-[#10332C]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-xs leading-relaxed text-white/80 transition-colors duration-300 group-hover:text-[#5A6662]">
+                    {service.desc}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-white/15 transition-colors duration-300 group-hover:border-[#E4DDD0] flex items-center justify-between text-[11px] font-semibold tracking-[0.08em] text-white/90 group-hover:text-[#10332C]">
+                    <span>{isEmerald ? "Visit taxiforyou.lk" : "Explore Tours"}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </article>
             );
 
             return service.external ? (
               <a
-                key={service.title}
+                key={`${service.title}-${idx}`}
                 href={service.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block h-full"
+                className="block"
               >
-                {inner}
+                {card}
               </a>
             ) : (
-              <Link key={service.title} href={service.href} className="block h-full">
-                {inner}
+              <Link
+                key={`${service.title}-${idx}`}
+                href={service.href}
+                className="block"
+              >
+                {card}
               </Link>
             );
           })}
