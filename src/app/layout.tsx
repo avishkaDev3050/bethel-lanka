@@ -17,6 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bethellanka.com"),
   title: "Bethel Lanka Tours — Private Tours & TAXI 4 YOU Transfers",
   description:
     "Tailor-made Sri Lanka tours, wildlife safaris, homestay hospitality, and chauffeur transfers rooted in Kandy.",

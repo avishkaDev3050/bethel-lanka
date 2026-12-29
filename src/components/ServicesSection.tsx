@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   Binoculars,
-  Car,
   Landmark,
   Mountain,
   PlaneLanding,
@@ -19,16 +18,8 @@ gsap.registerPlugin(ScrollTrigger);
 const SERVICES = [
   {
     icon: PlaneLanding,
-    title: "Airport Transfers",
-    desc: "Direct, stress-free pickups and drop-offs between Bandaranaike International Airport (CMB) and anywhere in Sri Lanka.",
-    href: "https://www.taxiforyou.lk/",
-    external: true,
-    accent: "emerald",
-  },
-  {
-    icon: Car,
-    title: "Private Taxi & Chauffeur",
-    desc: "Clean A/C cars, vans, and dedicated English-speaking drivers powered by our sister fleet TAXI 4 YOU.",
+    title: "Airport Transfers & Private Taxi",
+    desc: "Private airport pickups, chauffeur hire, and comfortable travel across the island with our sister fleet.",
     href: "https://www.taxiforyou.lk/",
     external: true,
     accent: "emerald",
@@ -97,19 +88,19 @@ export default function ServicesSection() {
     <section
       id="services"
       ref={sectionRef}
-      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-14 bg-obsidian"
+      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-moss"
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
-            What We Offer
+          <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
+            Travel, thoughtfully arranged
           </p>
+          <span className="mb-4 block h-px w-12 bg-gold" />
           <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
-            Complete Sri Lanka Travel Services
+            The island, your way
           </h2>
           <p className="text-sm sm:text-base text-fog mt-3 leading-relaxed">
-            From your first airport greeting to your final coastal sunset, every
-            journey and transfer is coordinated under one roof.
+            From your first airport greeting to your final coastal sunset, bring every part of your Sri Lankan journey together with one Kandy-based team.
           </p>
         </div>
 
@@ -118,10 +109,10 @@ export default function ServicesSection() {
             const Icon = service.icon;
             const isEmerald = service.accent === "emerald";
             const inner = (
-              <div className="service-card glass-card rounded-3xl p-6 h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 group">
+              <div className="service-card glass-card rounded-md p-6 h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-lg group">
                 <div className="flex items-center justify-between mb-5">
                   <span
-                    className={`w-11 h-11 rounded-2xl flex items-center justify-center border ${
+                    className={`w-11 h-11 rounded-sm flex items-center justify-center border ${
                       isEmerald
                         ? "bg-emerald-mist/10 border-emerald-mist/30 text-emerald-mist"
                         : "bg-gold/10 border-gold/30 text-gold"

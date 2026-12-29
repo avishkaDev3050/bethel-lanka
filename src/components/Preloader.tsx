@@ -38,7 +38,7 @@ export default function Preloader() {
     tl.fromTo(
       logoRef.current,
       { y: 18, opacity: 0, scale: 0.96 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }
+      { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", clearProps: "opacity,transform" }
     )
       .to(
         counter,
@@ -87,14 +87,14 @@ export default function Preloader() {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6"
+      className="fixed inset-0 z-[100] bg-[#FAF8F4] flex flex-col items-center justify-center px-6"
     >
       {/* Subtle Ambient Radial Glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at center, rgba(212,175,106,0.09) 0%, rgba(10,15,14,0) 58%)",
+            "radial-gradient(circle at center, rgba(184,139,63,.11) 0%, rgba(250,248,244,0) 58%)",
         }}
       />
 
@@ -102,7 +102,7 @@ export default function Preloader() {
         ref={logoRef}
         className="relative flex flex-col items-center text-center"
       >
-        <div className="rounded-full bg-white px-6 py-3 shadow-2xl mb-6">
+        <div className="rounded-full bg-white border border-[#E4DDD0] px-6 py-3 shadow-lg mb-6">
           <img
             src="/images/logo.jpg"
             alt="Bethel Lanka Tours"
@@ -121,10 +121,10 @@ export default function Preloader() {
       </div>
 
       {/* Bottom Progress Hairline */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E4DDD0]">
         <div
           ref={barRef}
-          className="h-full w-full bg-gradient-to-r from-gold via-emerald-mist to-gold origin-left scale-x-0"
+          className="h-full w-full bg-gradient-to-r from-[#B88B3F] via-[#10332C] to-[#B88B3F] origin-left scale-x-0"
         />
       </div>
     </div>

@@ -50,13 +50,14 @@ export default function ReviewsSection() {
     filter === "all" ? REVIEWS : REVIEWS.filter((r) => r.lang === filter);
 
   return (
-    <section id="reviews" className="py-20 sm:py-24 px-5 sm:px-8 lg:px-14 bg-obsidian">
+    <section id="reviews" className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-moss">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
               Guest Stories
             </p>
+            <span className="mb-4 block h-px w-12 bg-gold" />
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
               Verified Tripadvisor Reviews
             </h2>
@@ -90,7 +91,7 @@ export default function ReviewsSection() {
           {visible.map((review) => (
             <article
               key={review.author}
-              className="glass-card rounded-3xl p-6 flex flex-col justify-between"
+              className="glass-card rounded-md p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

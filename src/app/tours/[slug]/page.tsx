@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, MessageCircle, XCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { TOURS } from "@/data/tours";
+import Footer from "@/components/Footer";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -71,30 +72,30 @@ export default async function TourDetailPage({ params }: Props) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,15,14,0.5) 0%, rgba(10,15,14,0.3) 40%, rgba(10,15,14,0.95) 95%, #0A0F0E 100%)",
+              "linear-gradient(180deg, rgba(16,51,44,.16) 0%, rgba(16,51,44,.12) 34%, rgba(16,51,44,.82) 100%)",
           }}
         />
 
         <div className="relative z-10 mx-auto w-full max-w-5xl">
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 text-xs text-fog hover:text-gold transition-colors mb-4"
+            className="inline-flex items-center gap-2 text-xs text-white/80 hover:text-white transition-colors mb-4"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Tours</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-full bg-gold text-obsidian text-[11px] font-semibold px-3 py-1">
+            <span className="rounded-sm bg-gold text-obsidian text-[11px] font-semibold px-3 py-1">
               {tour.code}
             </span>
-            <span className="rounded-full bg-obsidian/70 border border-white/15 text-ivory text-[11px] px-3 py-1">
+            <span className="rounded-sm bg-forest/75 border border-white/20 text-white text-[11px] px-3 py-1">
               {tour.duration}
             </span>
-            <span className="rounded-full bg-emerald-mist/15 border border-emerald-mist/35 text-emerald-mist text-[11px] px-3 py-1">
+            <span className="rounded-sm bg-forest/70 border border-white/20 text-white text-[11px] px-3 py-1">
               {tour.group} &middot; {tour.guide}
             </span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-6xl font-semibold text-ivory">
+          <h1 className="font-serif text-4xl sm:text-6xl font-semibold text-white">
             {tour.name}
           </h1>
         </div>
@@ -114,7 +115,7 @@ export default async function TourDetailPage({ params }: Props) {
               </p>
             </div>
 
-            <div className="glass-card rounded-2xl p-5">
+            <div className="glass-card rounded-md p-5">
               <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1.5">
                 Route
               </p>
@@ -129,7 +130,7 @@ export default async function TourDetailPage({ params }: Props) {
                 {tour.highlights.map((item) => (
                   <li
                     key={item}
-                    className="glass-card rounded-2xl p-4 text-sm text-ivory/90 flex items-start gap-3"
+                    className="glass-card rounded-md p-4 text-sm text-ivory/90 flex items-start gap-3"
                   >
                     <span className="w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
                     <span>{item}</span>
@@ -165,7 +166,7 @@ export default async function TourDetailPage({ params }: Props) {
           </div>
 
           {/* Right Sticky Booking Card */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 glass-card rounded-3xl p-6 border-gold/30">
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 glass-card rounded-md p-6 border-gold/30">
             <p className="text-[11px] uppercase tracking-[0.2em] text-fog">
               Starting From
             </p>
@@ -197,20 +198,15 @@ export default async function TourDetailPage({ params }: Props) {
               href={`https://wa.me/94717156616?text=${waMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gold hover:bg-gold-light text-obsidian font-semibold text-sm py-3 px-4 transition-all gold-glow"
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-sm bg-gold hover:bg-[#9F7630] text-obsidian font-semibold text-sm py-3 px-4 transition-all gold-glow"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Book on WhatsApp</span>
             </a>
-            <Link
-              href="https://www.taxiforyou.lk/"
-              className="mt-2.5 w-full inline-flex items-center justify-center rounded-full border border-moss-border hover:border-emerald-mist/50 text-xs text-ivory/90 py-2.5 px-4 transition-all"
-            >
-              Need an Airport Transfer?
-            </Link>
           </aside>
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

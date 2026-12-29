@@ -115,13 +115,9 @@ export default function Hero() {
   // Initial mount entrance
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".hero-chrome", {
-        y: 18,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        delay: 0.2,
+      gsap.fromTo(".hero-chrome", { y: 18, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.85, stagger: 0.1,
+        ease: "power3.out", delay: 0.2, clearProps: "opacity,transform",
       });
     }, heroRef);
 
@@ -163,14 +159,14 @@ export default function Hero() {
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(10,15,14,0.38) 0%, rgba(10,15,14,0.82) 78%, rgba(10,15,14,0.96) 100%)",
+              "radial-gradient(ellipse at center, rgba(19,29,25,0.12) 0%, rgba(19,29,25,0.28) 78%, rgba(19,29,25,0.44) 100%)",
           }}
         />
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,15,14,0.6) 0%, rgba(10,15,14,0.12) 40%, rgba(10,15,14,0.92) 94%, #0A0F0E 100%)",
+              "linear-gradient(180deg, rgba(16,51,44,0.38) 0%, rgba(16,51,44,0.04) 38%, rgba(16,51,44,0.72) 94%, #10332C 100%)",
           }}
         />
       </div>
@@ -181,16 +177,16 @@ export default function Hero() {
       {/* Centered Editorial Headline Block */}
       <div
         ref={copyRef}
-        className="relative z-20 mx-auto w-full max-w-4xl text-center flex flex-col items-center"
+        className="relative z-20 mx-auto w-full max-w-5xl text-center flex flex-col items-center"
       >
-        <div className="slide-copy inline-flex items-center gap-2.5 rounded-full bg-obsidian/55 backdrop-blur-md border border-gold/30 px-4 py-1.5 mb-6">
+        <div className="slide-copy inline-flex items-center gap-2.5 rounded-sm bg-forest/55 backdrop-blur-md border border-white/25 px-4 py-1.5 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-mist animate-pulse" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white">
             {current.eyebrow}
           </span>
         </div>
 
-        <h1 className="slide-copy font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-semibold leading-[0.98] tracking-tight text-ivory">
+        <h1 className="slide-copy font-serif text-5xl sm:text-7xl lg:text-[6.5rem] font-medium leading-[0.92] tracking-tight text-white">
           <span className="block">{current.titleTop}</span>
           <span className="block italic font-medium text-gold-light mt-1">
             {current.titleBottom}
@@ -199,13 +195,13 @@ export default function Hero() {
 
         <div className="hero-chrome flex items-center gap-3 my-6">
           <span className="w-10 h-px bg-gold/40" />
-          <span className="text-[10px] uppercase tracking-[0.28em] text-fog">
+          <span className="text-[10px] uppercase tracking-[0.28em] text-white/75">
             Bethel Lanka &times; TAXI 4 YOU
           </span>
           <span className="w-10 h-px bg-gold/40" />
         </div>
 
-        <p className="hero-chrome text-sm sm:text-base lg:text-lg text-ivory/80 font-light max-w-xl leading-relaxed">
+        <p className="hero-chrome text-sm sm:text-base lg:text-lg text-white/85 font-light max-w-xl leading-relaxed">
           Private journeys, scenic hill-country rail, wildlife safaris, and
           chauffeur transfers crafted personally from Kandy.
         </p>
@@ -213,14 +209,14 @@ export default function Hero() {
         <div className="hero-chrome mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold-light text-obsidian font-semibold text-sm px-7 py-3.5 transition-all gold-glow"
+            className="inline-flex items-center gap-2 rounded-sm bg-gold hover:bg-[#9F7630] text-obsidian font-semibold text-sm px-7 py-3.5 transition-all gold-glow"
           >
             <span>Explore Tours</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/ai-planner"
-            className="inline-flex items-center gap-2 rounded-full bg-moss/70 backdrop-blur-md hover:bg-moss border border-emerald-mist/55 text-ivory font-medium text-sm px-7 py-3.5 transition-all emerald-glow"
+            className="inline-flex items-center gap-2 rounded-sm bg-white/10 backdrop-blur-md hover:bg-white/20 border border-white/35 text-white font-medium text-sm px-7 py-3.5 transition-all"
           >
             <Sparkles className="w-4 h-4 text-emerald-mist" />
             <span>Ask AI Concierge</span>
@@ -241,10 +237,10 @@ export default function Hero() {
                 className="group text-left focus:outline-none"
               >
                 <div className="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase mb-2">
-                  <span className={isActive ? "text-gold font-semibold" : "text-fog group-hover:text-ivory/80"}>
+                  <span className={isActive ? "text-gold-light font-semibold" : "text-white/55 group-hover:text-white/80"}>
                     0{idx + 1}
                   </span>
-                  <span className={`truncate ml-2 ${isActive ? "text-ivory" : "text-fog/70 group-hover:text-ivory/80"}`}>
+                  <span className={`truncate ml-2 ${isActive ? "text-white" : "text-white/60 group-hover:text-white/90"}`}>
                     {slide.caption}
                   </span>
                 </div>
@@ -264,7 +260,7 @@ export default function Hero() {
         <a
           href="#tours"
           aria-label="Scroll to tours"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-fog hover:text-gold transition-colors"
+          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-white/70 hover:text-white transition-colors"
         >
           <span>Scroll</span>
           <ArrowDown className="w-3.5 h-3.5 animate-bounce" />

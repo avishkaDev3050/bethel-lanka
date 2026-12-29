@@ -131,7 +131,7 @@ export default function AiConcierge() {
   return (
     <section
       id="ai-concierge"
-      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-14 bg-gradient-to-b from-obsidian via-[#0D1614] to-obsidian border-y border-moss-border/70"
+      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-sand border-y border-moss-border/70"
     >
       <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-5">

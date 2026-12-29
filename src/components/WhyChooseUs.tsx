@@ -77,13 +77,14 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       ref={sectionRef}
-      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-14 bg-gradient-to-b from-obsidian via-[#0D1614] to-obsidian border-y border-moss-border/70"
+      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-sand border-y border-moss-border/70"
     >
       <div className="mx-auto max-w-6xl">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs uppercase tracking-[0.22em] text-emerald-mist font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
             Why Travel With Us
           </p>
+          <span className="mx-auto mb-4 block h-px w-12 bg-gold" />
           <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
             Why Choose Bethel Lanka
           </h2>
@@ -95,9 +96,9 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={item.title}
-                className="why-card glass-card rounded-2xl p-6 flex items-start gap-4"
+                className="why-card glass-card rounded-md p-6 flex items-start gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="w-10 h-10 rounded-xl bg-moss border border-moss-border flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-sm bg-moss border border-moss-border flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5 text-gold" />
                 </span>
                 <div>

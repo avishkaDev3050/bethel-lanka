@@ -8,18 +8,20 @@ import AiConcierge from "@/components/AiConcierge";
 import HomestaySection from "@/components/HomestaySection";
 import ReviewsSection from "@/components/ReviewsSection";
 import Footer from "@/components/Footer";
+import TaxiPartnerBanner from "@/components/TaxiPartnerBanner";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-obsidian text-ivory">
       <Navbar />
       <Hero />
+      <AboutSection />
       <ServicesSection />
       <ToursSection />
+      <TaxiPartnerBanner />
       <WhyChooseUs />
-      <AboutSection />
-      <AiConcierge />
       <HomestaySection />
+      <AiConcierge />
       <ReviewsSection />
       <Footer />
     </main>

@@ -51,15 +51,16 @@ export default function ToursSection() {
     <section
       id="tours"
       ref={sectionRef}
-      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-14 bg-obsidian"
+      className="editorial-section py-24 sm:py-28 px-5 sm:px-8 lg:px-14 bg-obsidian"
     >
       <div className="mx-auto max-w-6xl">
         {/* Header & Filter Pills */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold mb-3">
               Handcrafted Itineraries
             </p>
+            <span className="mb-4 block h-px w-12 bg-gold" />
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
               Signature Sri Lanka Tours
             </h2>
@@ -79,8 +80,8 @@ export default function ToursSection() {
                   onClick={() => setFilter(item.value)}
                   className={`rounded-full px-4 py-2 text-xs transition-all ${
                     active
-                      ? "font-semibold bg-gold text-obsidian gold-glow"
-                      : "font-medium bg-moss border border-moss-border text-fog hover:text-ivory"
+                      ? "font-semibold bg-gold text-obsidian"
+                      : "font-medium bg-moss border border-moss-border text-fog hover:border-gold hover:text-ivory"
                   }`}
                 >
                   {item.label}
@@ -95,7 +96,7 @@ export default function ToursSection() {
           {visibleTours.map((tour) => (
             <article
               key={tour.id}
-              className="tour-card glass-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-gold/45"
+              className="tour-card glass-card rounded-md overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-xl"
             >
               <div className="relative h-52 overflow-hidden">
                 <img
@@ -103,8 +104,8 @@ export default function ToursSection() {
                   alt={tour.name}
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/20" />
-                <span className="absolute top-3.5 left-3.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-medium text-ivory">
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-transparent to-black/20" />
+                <span className="absolute top-3.5 left-3.5 rounded-full bg-forest/75 backdrop-blur-md border border-white/25 px-3 py-1 text-[11px] font-medium text-white">
                   {tour.duration}
                 </span>
                 <span className="absolute top-3.5 right-3.5 rounded-full bg-gold/90 text-obsidian px-2.5 py-1 text-[11px] font-semibold">
@@ -134,7 +135,7 @@ export default function ToursSection() {
                   </div>
                   <Link
                     href={`/tours/${tour.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-moss hover:bg-gold hover:text-obsidian border border-moss-border hover:border-gold text-ivory text-xs font-semibold px-4 py-2 transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-moss hover:bg-gold hover:text-obsidian border border-moss-border hover:border-gold text-ivory text-xs font-semibold px-4 py-2 transition-all"
                   >
                     <span>View Tour</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -146,7 +147,7 @@ export default function ToursSection() {
         </div>
 
         {/* Transparency Callout */}
-        <div className="mt-10 glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mt-10 glass-card rounded-md p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <span className="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0 mt-0.5">
               <Info className="w-4 h-4 text-gold" />
