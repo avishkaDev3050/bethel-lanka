@@ -116,9 +116,9 @@ export default function ServicesSection() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative overflow-hidden py-24 sm:py-28 bg-[#10332C]"
+      className="relative overflow-hidden py-24 sm:py-28 bg-[#FAF9F6]"
     >
-      {/* Background Image + Rich Editorial Scrim */}
+      {/* Background Image + Airy Light Editorial Scrim */}
       <div className="absolute inset-0 z-0">
         <img
           src="/images/ella.jpg"
@@ -129,7 +129,7 @@ export default function ServicesSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(16,51,44,0.88) 0%, rgba(16,51,44,0.72) 50%, rgba(16,51,44,0.92) 100%)",
+              "linear-gradient(180deg, rgba(250,249,246,0.86) 0%, rgba(250,249,246,0.72) 50%, rgba(250,249,246,0.92) 100%)",
           }}
         />
       </div>
@@ -137,14 +137,14 @@ export default function ServicesSection() {
       {/* Section Header */}
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-14 mb-12">
         <div className="max-w-2xl">
-          <p className="services-head text-[11px] uppercase tracking-[0.28em] text-[#D4AF6A] font-semibold mb-3">
+          <p className="services-head text-[11px] uppercase tracking-[0.28em] text-[#9A7A3F] font-semibold mb-3">
             Travel, thoughtfully arranged
           </p>
-          <span className="services-head mb-4 block h-px w-12 bg-[#D4AF6A]" />
-          <h2 className="services-head font-serif text-4xl sm:text-5xl font-medium text-white">
+          <span className="services-head mb-4 block h-px w-12 bg-[#9A7A3F]" />
+          <h2 className="services-head font-serif text-4xl sm:text-5xl font-medium text-[#111312]">
             The island, your way
           </h2>
-          <p className="services-head text-sm sm:text-base text-white/80 mt-3 leading-relaxed">
+          <p className="services-head text-sm sm:text-base text-[#4A5250] mt-3 leading-relaxed">
             From your first airport greeting to your final coastal sunset, bring
             every part of your Sri Lankan journey together with one Kandy-based
             team.
@@ -167,19 +167,19 @@ export default function ServicesSection() {
             const isEmerald = service.accent === "emerald";
 
             const card = (
-              <article className="group relative flex w-[235px] sm:w-[265px] aspect-[9/15] shrink-0 flex-col justify-between rounded-md border border-white/25 bg-[#10332C]/65 p-6 backdrop-blur-md transition-all duration-500 ease-out hover:bg-white hover:border-white hover:-translate-y-2 hover:shadow-2xl">
+              <article className="group relative flex w-[235px] sm:w-[265px] aspect-[9/15] shrink-0 flex-col justify-between rounded-md border border-[#DFDAD0] bg-white/85 p-6 backdrop-blur-md shadow-sm transition-all duration-500 ease-out hover:bg-[#111312] hover:border-[#111312] hover:-translate-y-2 hover:shadow-2xl">
                 {/* Top Icon + Arrow */}
                 <div className="flex items-start justify-between">
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-sm border transition-colors duration-300 ${
                       isEmerald
-                        ? "border-[#2DD4A0]/45 bg-[#2DD4A0]/15 text-[#2DD4A0] group-hover:border-[#0E7C86]/30 group-hover:bg-[#0E7C86]/10 group-hover:text-[#0E7C86]"
-                        : "border-[#D4AF6A]/45 bg-[#D4AF6A]/15 text-[#D4AF6A] group-hover:border-[#B88B3F]/35 group-hover:bg-[#B88B3F]/10 group-hover:text-[#B88B3F]"
+                        ? "border-[#0E7C86]/30 bg-[#0E7C86]/10 text-[#0E7C86] group-hover:border-[#2DD4A0]/45 group-hover:bg-[#2DD4A0]/15 group-hover:text-[#2DD4A0]"
+                        : "border-[#9A7A3F]/35 bg-[#9A7A3F]/10 text-[#9A7A3F] group-hover:border-[#D4AF6A]/45 group-hover:bg-[#D4AF6A]/15 group-hover:text-[#D4AF6A]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-white/70 transition-all duration-300 group-hover:text-[#10332C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 text-[#5A6260] transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
 
                 {/* Bottom Vertical Editorial Copy */}
@@ -187,19 +187,19 @@ export default function ServicesSection() {
                   <p
                     className={`text-[10px] font-semibold uppercase tracking-[0.22em] mb-2 transition-colors duration-300 ${
                       isEmerald
-                        ? "text-[#2DD4A0] group-hover:text-[#0E7C86]"
-                        : "text-[#D4AF6A] group-hover:text-[#B88B3F]"
+                        ? "text-[#0E7C86] group-hover:text-[#2DD4A0]"
+                        : "text-[#9A7A3F] group-hover:text-[#D4AF6A]"
                     }`}
                   >
                     {service.tag}
                   </p>
-                  <h3 className="font-serif text-2xl sm:text-[1.7rem] font-medium leading-tight text-white transition-colors duration-300 group-hover:text-[#10332C]">
+                  <h3 className="font-serif text-2xl sm:text-[1.7rem] font-medium leading-tight text-[#111312] transition-colors duration-300 group-hover:text-white">
                     {service.title}
                   </h3>
-                  <p className="mt-3 text-xs leading-relaxed text-white/80 transition-colors duration-300 group-hover:text-[#5A6662]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#4F5654] transition-colors duration-300 group-hover:text-white/75">
                     {service.desc}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-white/15 transition-colors duration-300 group-hover:border-[#E4DDD0] flex items-center justify-between text-[11px] font-semibold tracking-[0.08em] text-white/90 group-hover:text-[#10332C]">
+                  <div className="mt-5 pt-4 border-t border-[#E4DDD0] transition-colors duration-300 group-hover:border-white/15 flex items-center justify-between text-[11px] font-semibold tracking-[0.08em] text-[#111312] group-hover:text-white">
                     <span>{isEmerald ? "Visit taxiforyou.lk" : "Explore Tours"}</span>
                     <span aria-hidden="true">&rarr;</span>
                   </div>

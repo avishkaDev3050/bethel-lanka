@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Home } from "lucide-react";
+import { ArrowUpRight, Home, X } from "lucide-react";
 
 const STAY_PERKS = [
   "Hosted by Rasika & Dilini",
@@ -8,127 +11,100 @@ const STAY_PERKS = [
 ];
 
 export default function HomestaySection() {
+  const [hidden, setHidden] = useState(false);
+
+  if (hidden) return null;
+
   return (
     <section
       id="homestay"
       aria-labelledby="homestay-ad-title"
-      className="bg-[#10332C] px-5 py-16 sm:px-8 sm:py-20 lg:px-14 border-t border-white/10"
+      className="bg-[#FAF9F6] px-5 py-6 sm:px-8 sm:py-8 lg:px-14 border-t border-[#EAE6DE]"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-5xl">
         {/* Subtle Ad Label */}
-        <div className="mb-2.5 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] text-white/45">
-          <span>Featured Stay Advertisement</span>
-          <span>Kandy &middot; Sri Lanka</span>
+        <div className="mb-1.5 flex items-center justify-between text-[9px] font-medium uppercase tracking-[0.22em] text-[#7A817E]">
+          <span>Featured Stay Ad &middot; Kandy, Sri Lanka</span>
+          <button
+            type="button"
+            onClick={() => setHidden(true)}
+            className="inline-flex items-center gap-1 text-[#7A817E] hover:text-[#111312] transition-colors cursor-pointer"
+            aria-label="Hide Bethel Homestay advertisement"
+          >
+            <span>Close</span>
+            <X className="h-3 w-3" />
+          </button>
         </div>
 
-        {/* Mirrored Magazine-Style Split Ad Card */}
-        <div className="group relative grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-sm border border-[#D4AF6A]/45 bg-[#0A221D] shadow-2xl">
-          {/* Left Visual Ad Panel */}
-          <div className="relative lg:col-span-5 min-h-[280px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
+        {/* Compact Light Ad Strip */}
+        <div className="group relative flex flex-col sm:flex-row items-stretch overflow-hidden rounded-sm border border-[#E2DDD3] bg-white shadow-sm transition-colors duration-300 hover:border-[#111312]">
+          {/* Small Thumbnail */}
+          <div className="relative h-28 sm:h-auto sm:w-44 shrink-0 overflow-hidden">
             <img
               src="/images/homestay-ad.jpg"
               alt="Evening view of Kandy Lake and misty hills near Bethel Homestay"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(270deg, rgba(10,34,29,0.5) 0%, rgba(10,34,29,0.12) 55%, rgba(10,34,29,0.45) 100%)",
-              }}
-            />
-
-            {/* Corner Brand Stamp */}
-            <div className="absolute bottom-5 left-5 border border-white/30 bg-black/45 backdrop-blur-xs px-4 py-2 text-left">
-              <p className="text-[11px] font-bold tracking-[0.16em] text-white">
-                BETHEL HOMESTAY
-              </p>
-              <p className="text-[10px] tracking-[0.12em] text-[#D4AF6A]">
-                HANTHANA PLACE &middot; KANDY
-              </p>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <span className="absolute bottom-2 left-2.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
+              Bethel Homestay
+            </span>
           </div>
 
-          {/* Right Campaign Copy */}
-          <div className="relative z-10 lg:col-span-7 flex flex-col justify-center p-8 sm:p-11 lg:p-14">
-            <div className="inline-flex w-fit items-center gap-2 border border-[#D4AF6A]/40 bg-[#D4AF6A]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D4AF6A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A]" />
-              Our Family Stay &middot; Kandy
+          {/* Compact Copy */}
+          <div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 pr-10 sm:pr-5">
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A7A3F]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9A7A3F]" />
+                Our Family Stay &middot; Kandy
+              </div>
+
+              <h2
+                id="homestay-ad-title"
+                className="mt-1 font-serif text-xl sm:text-2xl font-medium leading-tight text-[#111312]"
+              >
+                Arrive as a Visitor,{" "}
+                <span className="italic text-[#9A7A3F]">Leave as Family</span>
+              </h2>
+
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#525A57]">
+                {STAY_PERKS.map((perk) => (
+                  <li key={perk} className="inline-flex items-center gap-1.5">
+                    <Home className="h-3 w-3 text-[#9A7A3F] shrink-0" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <h2
-              id="homestay-ad-title"
-              className="mt-5 font-serif text-3xl sm:text-4xl lg:text-[3rem] font-normal leading-[1.08] text-white"
-            >
-              Arrive as a Visitor,{" "}
-              <span className="italic text-[#D4AF6A]">
-                Depart Feeling Like Family
-              </span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
-              Personally overseen in Kandy by{" "}
-              <strong className="text-white font-medium">Rasika</strong>,{" "}
-              <strong className="text-white font-medium">Dilini</strong>, and our
-              trusted team including{" "}
-              <strong className="text-white font-medium">Sajith</strong>. Clean,
-              welcoming rooms with home-cooked Sri Lankan cuisine—plus trusted
-              partner hotels across the island.
-            </p>
-
-            {/* Key Highlights */}
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-white/85">
-              {STAY_PERKS.map((perk) => (
-                <li key={perk} className="inline-flex items-center gap-2">
-                  <Home className="h-3.5 w-3.5 text-[#D4AF6A] shrink-0" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Compact Partner Hotels & Address Line */}
-            <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] text-white/65 leading-relaxed">
-              <div>
-                <p className="font-semibold uppercase tracking-[0.14em] text-[#D4AF6A] mb-1">
-                  Partner Hotels
-                </p>
-                <p>
-                  Sigiriyana by Thilanka &middot; Hotel Topaz &middot; 88th Ella
-                  &middot; Pegasus Reef &middot; Horathapola Estate &middot;
-                  Mahoora Camp
-                </p>
-              </div>
-              <div>
-                <p className="font-semibold uppercase tracking-[0.14em] text-[#2DD4A0] mb-1">
-                  Kandy Office
-                </p>
-                <p>No. 37, Gamunu Mawatha, Hanthana Place, Kandy</p>
-                <p className="text-white/90 mt-0.5">
-                  +94 71 715 6616 &middot; +94 76 112 2133
-                </p>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="flex shrink-0 items-center gap-2">
               <Link
                 href="/homestay"
-                className="inline-flex items-center gap-2.5 bg-[#D4AF6A] hover:bg-[#E5C88B] text-[#10332C] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#111312] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-[#9A7A3F]"
               >
-                <span>Explore Bethel Homestay</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <span>Explore Stay</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-
               <a
                 href="https://wa.me/94717156616"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-white/30 hover:border-[#D4AF6A] px-5 py-3 text-xs font-medium tracking-[0.06em] text-white hover:text-[#D4AF6A] transition-colors"
+                className="inline-flex items-center justify-center rounded-sm border border-[#D4CFC5] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111312] transition-colors duration-300 hover:bg-[#111312] hover:border-[#111312] hover:text-white"
               >
-                Book Direct on WhatsApp
+                WhatsApp
               </a>
             </div>
           </div>
+
+          {/* Top-Right Close Icon Button */}
+          <button
+            type="button"
+            onClick={() => setHidden(true)}
+            aria-label="Close advertisement"
+            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-sm text-[#7A817E] transition-colors hover:bg-[#111312] hover:text-white cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </section>

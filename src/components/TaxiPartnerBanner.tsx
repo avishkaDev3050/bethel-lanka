@@ -1,4 +1,7 @@
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, ShieldCheck, X } from "lucide-react";
 
 const PERKS = [
   "Fixed Price Agreed",
@@ -7,93 +10,91 @@ const PERKS = [
 ];
 
 export default function TaxiPartnerBanner() {
+  const [hidden, setHidden] = useState(false);
+
+  if (hidden) return null;
+
   return (
     <section
       aria-labelledby="transport-partner-title"
-      className="bg-[#10332C] px-5 py-16 sm:px-8 sm:py-20 lg:px-14"
+      className="bg-[#FAF9F6] px-5 py-6 sm:px-8 sm:py-8 lg:px-14 border-t border-[#EAE6DE]"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-5xl">
         {/* Subtle Ad Label */}
-        <div className="mb-2.5 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] text-white/45">
-          <span>Partner Advertisement</span>
-          <span>taxiforyou.lk</span>
+        <div className="mb-1.5 flex items-center justify-between text-[9px] font-medium uppercase tracking-[0.22em] text-[#7A817E]">
+          <span>Partner Ad &middot; taxiforyou.lk</span>
+          <button
+            type="button"
+            onClick={() => setHidden(true)}
+            className="inline-flex items-center gap-1 text-[#7A817E] hover:text-[#111312] transition-colors cursor-pointer"
+            aria-label="Hide TAXI 4 YOU advertisement"
+          >
+            <span>Close</span>
+            <X className="h-3 w-3" />
+          </button>
         </div>
 
-        {/* Magazine-Style Split Ad Card */}
-        <div className="group relative grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-sm border border-[#D4AF6A]/45 bg-[#0A221D] shadow-2xl">
-          {/* Left Campaign Copy */}
-          <div className="relative z-10 lg:col-span-7 flex flex-col justify-center p-8 sm:p-11 lg:p-14 border-b lg:border-b-0 lg:border-r border-white/10">
-            <div className="inline-flex w-fit items-center gap-2 border border-[#2DD4A0]/40 bg-[#2DD4A0]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2DD4A0]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2DD4A0] animate-pulse" />
-              TAXI 4 YOU &middot; Sister Fleet
-            </div>
-
-            <h2
-              id="transport-partner-title"
-              className="mt-5 font-serif text-3xl sm:text-4xl lg:text-[3rem] font-normal leading-[1.08] text-white"
-            >
-              Need a Private Chauffeur or{" "}
-              <span className="italic text-[#D4AF6A]">Airport Transfer?</span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
-              Air-conditioned cars, spacious vans, Colombo airport pickups, and
-              experienced Sri Lankan drivers—booked directly with our Kandy-based
-              sister fleet.
-            </p>
-
-            {/* Real Selling Points */}
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-white/85">
-              {PERKS.map((perk) => (
-                <li key={perk} className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#2DD4A0] shrink-0" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="https://www.taxiforyou.lk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-[#D4AF6A] hover:bg-[#E5C88B] text-[#10332C] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] transition-colors"
-              >
-                <span>Visit taxiforyou.lk</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-
-              <span className="text-[11px] text-white/55 tracking-wide">
-                Cars &middot; Vans &middot; Airport Pickups
-              </span>
-            </div>
-          </div>
-
-          {/* Right Visual Ad Panel */}
-          <div className="relative lg:col-span-5 min-h-[260px] lg:min-h-full overflow-hidden">
+        {/* Compact Light Ad Strip */}
+        <div className="group relative flex flex-col sm:flex-row items-stretch overflow-hidden rounded-sm border border-[#E2DDD3] bg-white shadow-sm transition-colors duration-300 hover:border-[#111312]">
+          {/* Small Thumbnail */}
+          <div className="relative h-28 sm:h-auto sm:w-44 shrink-0 overflow-hidden">
             <img
               src="/images/taxi-ad.jpg"
               alt="Private chauffeur transfer along the Sri Lanka coast"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(10,34,29,0.55) 0%, rgba(10,34,29,0.12) 55%, rgba(10,34,29,0.45) 100%)",
-              }}
-            />
-
-            {/* Corner Brand Stamp */}
-            <div className="absolute bottom-5 right-5 border border-white/30 bg-black/45 backdrop-blur-xs px-4 py-2 text-right">
-              <p className="text-[11px] font-bold tracking-[0.16em] text-white">
-                TAXI 4 YOU
-              </p>
-              <p className="text-[10px] tracking-[0.12em] text-[#2DD4A0]">
-                PRIVATE FLEET &middot; KANDY
-              </p>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            <span className="absolute bottom-2 left-2.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
+              TAXI 4 YOU
+            </span>
           </div>
+
+          {/* Compact Copy */}
+          <div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 pr-10 sm:pr-5">
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#0E7C86]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0E7C86]" />
+                Sister Fleet &middot; Kandy
+              </div>
+
+              <h2
+                id="transport-partner-title"
+                className="mt-1 font-serif text-xl sm:text-2xl font-medium leading-tight text-[#111312]"
+              >
+                Private Chauffeur or{" "}
+                <span className="italic text-[#9A7A3F]">Airport Transfer?</span>
+              </h2>
+
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#525A57]">
+                {PERKS.map((perk) => (
+                  <li key={perk} className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="h-3 w-3 text-[#0E7C86] shrink-0" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href="https://www.taxiforyou.lk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#111312] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-[#9A7A3F]"
+            >
+              <span>Visit Site</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {/* Top-Right Close Icon Button */}
+          <button
+            type="button"
+            onClick={() => setHidden(true)}
+            aria-label="Close advertisement"
+            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-sm text-[#7A817E] transition-colors hover:bg-[#111312] hover:text-white cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </section>

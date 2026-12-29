@@ -140,16 +140,16 @@ export default function Hero() {
             }}
             src={slide.img}
             alt={slide.location}
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-0 will-change-transform"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-0 will-change-transform brightness-105"
           />
         ))}
 
-        {/* Soft natural scrims — keeps photography bright & text legible */}
+        {/* Light natural scrim — keeps photography bright & vibrant */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.16) 45%, rgba(0,0,0,0.58) 100%)",
+              "linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.03) 45%, rgba(0,0,0,0.34) 100%)",
           }}
         />
       </div>
@@ -190,7 +190,7 @@ export default function Hero() {
           type="button"
           onClick={() => goToSlide(activeIndex - 1)}
           aria-label="Previous slide"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 border border-white/30 text-white hover:bg-black/60 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/30 border border-white/30 text-white hover:bg-black/55 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -198,7 +198,7 @@ export default function Hero() {
           type="button"
           onClick={() => goToSlide(activeIndex + 1)}
           aria-label="Next slide"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 border border-white/30 text-white hover:bg-black/60 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-black/30 border border-white/30 text-white hover:bg-black/55 hover:border-[#D4AF6A] transition-all backdrop-blur-xs"
         >
           <ArrowRight className="h-4 w-4" />
         </button>
@@ -208,17 +208,17 @@ export default function Hero() {
       <div className="absolute bottom-8 sm:bottom-11 left-0 right-0 z-20 px-6 sm:px-10 lg:px-14">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div ref={captionRef} className="max-w-md text-left">
-            <p className="text-xs sm:text-sm font-semibold tracking-[0.04em] text-white">
+            <p className="text-xs sm:text-sm font-semibold tracking-[0.04em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
               {current.location}
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+            <p className="mt-1.5 text-xs leading-relaxed text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
               {current.description}
             </p>
           </div>
 
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 self-start sm:self-end border border-white/55 bg-black/15 backdrop-blur-xs px-5 py-2.5 text-xs font-medium tracking-[0.06em] text-white hover:bg-white hover:text-[#10332C] transition-all"
+            className="inline-flex items-center gap-2 self-start sm:self-end border border-white/60 bg-black/15 backdrop-blur-xs px-5 py-2.5 text-xs font-medium tracking-[0.06em] text-white hover:bg-white hover:text-[#10332C] transition-all"
           >
             <span>Explore Tours</span>
             <span aria-hidden="true" className="text-[10px]">
