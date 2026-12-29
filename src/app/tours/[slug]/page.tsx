@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, MessageCircle, XCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  MapPin,
+  MessageCircle,
+  XCircle,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
-import { TOURS } from "@/data/tours";
 import Footer from "@/components/Footer";
+import { TOURS } from "@/data/tours";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -54,7 +60,7 @@ export default async function TourDetailPage({ params }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-obsidian text-ivory">
+    <main className="min-h-screen bg-[#10332C] text-white">
       <Navbar />
       <script
         type="application/ld+json"
@@ -62,101 +68,118 @@ export default async function TourDetailPage({ params }: Props) {
       />
 
       {/* Tour Hero Banner */}
-      <section className="relative h-[55vh] min-h-[380px] flex items-end overflow-hidden pt-24 pb-10 px-5 sm:px-8 lg:px-14">
+      <section className="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden pt-28 pb-12 px-5 sm:px-8 lg:px-14">
         <img
           src={tour.img}
           alt={tour.name}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(16,51,44,.16) 0%, rgba(16,51,44,.12) 34%, rgba(16,51,44,.82) 100%)",
+              "linear-gradient(180deg, rgba(11,13,12,0.58) 0%, rgba(16,51,44,0.25) 42%, rgba(16,51,44,0.96) 95%, #10332C 100%)",
           }}
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 text-xs text-white/80 hover:text-white transition-colors mb-4"
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-white/75 hover:text-[#D4AF6A] transition-colors mb-5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Tours</span>
           </Link>
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-sm bg-gold text-obsidian text-[11px] font-semibold px-3 py-1">
+
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="bg-[#D4AF6A] text-[#10332C] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
               {tour.code}
             </span>
-            <span className="rounded-sm bg-forest/75 border border-white/20 text-white text-[11px] px-3 py-1">
+            <span className="border border-white/30 bg-black/30 backdrop-blur-xs text-white text-[10px] uppercase tracking-[0.18em] px-3 py-1">
               {tour.duration}
             </span>
-            <span className="rounded-sm bg-forest/70 border border-white/20 text-white text-[11px] px-3 py-1">
+            <span className="border border-[#2DD4A0]/40 bg-[#2DD4A0]/10 text-[#2DD4A0] text-[10px] uppercase tracking-[0.18em] px-3 py-1">
               {tour.group} &middot; {tour.guide}
             </span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-6xl font-semibold text-white">
+
+          <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.04] text-white">
             {tour.name}
           </h1>
+          <span className="mt-4 block h-[1.5px] w-16 bg-[#D4AF6A]" />
         </div>
       </section>
 
       {/* Tour Details */}
-      <section className="py-12 px-5 sm:px-8 lg:px-14 pb-24">
-        <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Content */}
-          <div className="lg:col-span-8 space-y-8">
+      <section className="py-12 sm:py-16 px-5 sm:px-8 lg:px-14 pb-24">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Editorial Content */}
+          <div className="lg:col-span-8 space-y-10">
+            {/* Overview */}
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-ivory mb-2">
-                Overview
-              </h2>
-              <p className="text-sm sm:text-base text-fog leading-relaxed">
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4AF6A] font-semibold mb-2">
+                Journey Overview
+              </p>
+              <p className="text-sm sm:text-base text-white/80 leading-8">
                 {tour.summary}
               </p>
             </div>
 
-            <div className="glass-card rounded-md p-5">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1.5">
-                Route
-              </p>
-              <p className="text-sm text-ivory leading-relaxed">{tour.route}</p>
+            {/* Route Band */}
+            <div className="rounded-sm border border-white/15 bg-[#0A221D] p-6">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#D4AF6A] font-semibold mb-2">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Route Overview</span>
+              </div>
+              <p className="text-sm text-white/90 leading-7">{tour.route}</p>
             </div>
 
+            {/* Numbered Itinerary Highlights */}
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-ivory mb-4">
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4AF6A] font-semibold mb-2">
+                Day by Day
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mb-5">
                 Itinerary Highlights
               </h2>
               <ul className="space-y-3">
-                {tour.highlights.map((item) => (
+                {tour.highlights.map((item, idx) => (
                   <li
                     key={item}
-                    className="glass-card rounded-md p-4 text-sm text-ivory/90 flex items-start gap-3"
+                    className="rounded-sm border border-white/15 bg-[#0A221D] p-5 flex items-start gap-4 transition-colors hover:border-[#D4AF6A]/45"
                   >
-                    <span className="w-2 h-2 rounded-full bg-gold mt-1.5 shrink-0" />
-                    <span>{item}</span>
+                    <span className="font-serif text-xl text-[#D4AF6A] leading-none shrink-0 mt-0.5">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-sm text-white/85 leading-relaxed">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="glass-card rounded-2xl p-5 border-emerald-mist/25">
-                <div className="flex items-center gap-2 text-emerald-mist text-sm font-semibold mb-2">
+            {/* Included / Not Included */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="rounded-sm border border-[#2DD4A0]/30 bg-[#0A221D] p-6">
+                <div className="flex items-center gap-2 text-[#2DD4A0] text-xs font-semibold uppercase tracking-[0.16em] mb-3">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Included</span>
                 </div>
-                <p className="text-xs text-fog leading-relaxed">
+                <p className="text-xs sm:text-sm text-white/75 leading-7">
                   Private A/C vehicle, English-speaking chauffeur guide,
                   breakfast &amp; dinner on multi-day packages, bottled water,
-                  and Kandy–Ella 2nd-class reserved train tickets where applicable.
+                  and Kandy–Ella 2nd-class reserved train tickets where
+                  applicable.
                 </p>
               </div>
-              <div className="glass-card rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-ivory text-sm font-semibold mb-2">
-                  <XCircle className="w-4 h-4 text-fog" />
+
+              <div className="rounded-sm border border-white/15 bg-[#0A221D] p-6">
+                <div className="flex items-center gap-2 text-white text-xs font-semibold uppercase tracking-[0.16em] mb-3">
+                  <XCircle className="w-4 h-4 text-white/50" />
                   <span>Not Included</span>
                 </div>
-                <p className="text-xs text-fog leading-relaxed">
+                <p className="text-xs sm:text-sm text-white/75 leading-7">
                   International flights, travel insurance, personal expenses,
                   site entrance fees (~USD 140 on shorter cultural loops), and
                   seasonal supplements (Dec 24 &amp; 31).
@@ -166,46 +189,58 @@ export default async function TourDetailPage({ params }: Props) {
           </div>
 
           {/* Right Sticky Booking Card */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 glass-card rounded-md p-6 border-gold/30">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-fog">
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-sm border border-[#D4AF6A]/45 bg-[#0A221D] p-7 shadow-2xl">
+            <p className="text-[10px] uppercase tracking-[0.26em] text-white/60">
               Starting From
             </p>
-            <p className="font-serif text-4xl font-semibold text-gold mt-1">
+            <p className="font-serif text-4xl sm:text-5xl font-medium text-[#D4AF6A] mt-1">
               {tour.priceLabel}
             </p>
+
             {tour.priceNote && (
-              <p className="text-[11px] text-gold/90 bg-gold/10 border border-gold/25 rounded-xl p-2.5 mt-3">
+              <p className="text-[11px] text-[#E5C88B] bg-[#D4AF6A]/10 border border-[#D4AF6A]/30 rounded-sm p-3 mt-4 leading-relaxed">
                 {tour.priceNote}
               </p>
             )}
 
-            <div className="mt-5 pt-5 border-t border-moss-border space-y-2 text-xs text-fog">
-              <p>
-                <span className="text-ivory font-medium">Duration:</span>{" "}
-                {tour.duration}
-              </p>
-              <p>
-                <span className="text-ivory font-medium">Style:</span>{" "}
-                {tour.group}
-              </p>
-              <p>
-                <span className="text-ivory font-medium">Guidance:</span>{" "}
-                {tour.guide}
-              </p>
+            <div className="mt-6 pt-5 border-t border-white/10 space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-white/55 uppercase tracking-[0.12em]">
+                  Duration
+                </span>
+                <span className="text-white font-medium">{tour.duration}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-white/55 uppercase tracking-[0.12em]">
+                  Style
+                </span>
+                <span className="text-white font-medium">{tour.group}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-white/55 uppercase tracking-[0.12em]">
+                  Guidance
+                </span>
+                <span className="text-white font-medium">{tour.guide}</span>
+              </div>
             </div>
 
             <a
               href={`https://wa.me/94717156616?text=${waMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-sm bg-gold hover:bg-[#9F7630] text-obsidian font-semibold text-sm py-3 px-4 transition-all gold-glow"
+              className="mt-7 w-full inline-flex items-center justify-center gap-2 bg-[#D4AF6A] hover:bg-[#E5C88B] text-[#10332C] font-bold uppercase tracking-[0.14em] text-xs py-3.5 px-5 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Book on WhatsApp</span>
             </a>
+
+            <p className="mt-4 text-center text-[11px] text-white/50">
+              Direct response from Rasika in Kandy
+            </p>
           </aside>
         </div>
       </section>
+
       <Footer />
     </main>
   );
